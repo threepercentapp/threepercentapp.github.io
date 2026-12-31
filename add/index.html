@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add me on Three Percent</title>
+<meta name="description" content="See whose agency makes the most. Three Percent is a football agent career game for iPhone.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Add me on Three Percent">
+<meta property="og:description" content="See whose agency makes the most.">
+<meta property="og:image" content="https://threepercentapp.github.io/img/icon.png">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .add { max-width: 460px; margin: 0 auto; }
+  .add h1 { font-size: clamp(46px, 13vw, 68px); margin: 28px 0 8px; }
+  .step { background: var(--widget); border: 1px solid var(--hair); border-radius: 24px; padding: 20px; margin: 16px 0; }
+  .step h2 { font-size: 28px; margin: 0 0 14px; }
+  .step .cta { display: block; margin: 0; text-align: center; }
+  .step .quiet { background: none; color: var(--accent); border: 1px solid var(--accent); }
+  .step .quiet:hover { background: none; color: var(--t1); }
+  .code { margin: 20px 0 0; text-align: center; color: var(--t3); font-size: 15px; }
+  .code b { display: block; color: var(--t1); font: 700 32px/1.3 "Barlow Condensed", sans-serif; letter-spacing: 0.08em; user-select: all; -webkit-user-select: all; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""><span>Three Percent</span></a>
+  </header>
+
+  <main class="add">
+    <h1>Whose agency makes more?</h1>
+    <div class="step" id="open-step" hidden>
+      <h2>Have the game?</h2>
+      <a class="cta" id="open" href="/">Add me</a>
+    </div>
+    <div class="step">
+      <h2 id="get-title">New here?</h2>
+      <!-- Once the game is on the App Store: https://apps.apple.com/app/id6847937228 -->
+      <a class="cta quiet" href="https://testflight.apple.com/join/Ds7WCrGr">Get the iPhone game</a>
+      <p class="note" id="back" style="margin: 12px 0 0" hidden>Then come back here to add me.</p>
+    </div>
+    <p class="code" id="code-line" hidden>My friend code<b id="code"></b></p>
+  </main>
+
+  <footer>
+    <a href="/support/">Support</a><a href="/privacy/">Privacy policy</a>
+    <p>© 2026 Kormanator LLC. A work of fiction, not connected to any school, team, league or players association.</p>
+  </footer>
+</div>
+<script>
+  // Only a whole friend code is ever shown or passed on.
+  var m = /^([A-Z]{4})-?(\d{4})$/.exec((new URLSearchParams(location.search).get('c') || '').trim().toUpperCase());
+  if (m) {
+    var code = m[1] + '-' + m[2];
+    document.getElementById('open').href = 'threepercent://add?c=' + code;
+    document.getElementById('code').textContent = code;
+    ['open-step', 'back', 'code-line'].forEach(function (id) { document.getElementById(id).hidden = false; });
+  }
+</script>
+</body>
+</html>
